@@ -1,5 +1,5 @@
 /*
- * wow-tofuworld-buff-vendor: Gorrin Holdfast <Twink Services> rerolls the random suffix of an item for gold (Chris, 2026-12-23).
+ * mod-tofu-buff-vendor: Gorrin Holdfast <Twink Services> rerolls the random suffix of an item for gold.
  *
  * Any character of any level, any weapon or armor in the bags (not equipped) that has a random suffix ("of the Monkey") and a vendor sell price.
  * Price: sell price x (TofuBuffVendor.Reroll.PriceMultiplier + TofuBuffVendor.Reroll.PriceStep x rerolls the character has done today, on any item): x300, x350, x400, and so on.

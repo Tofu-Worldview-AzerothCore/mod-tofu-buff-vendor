@@ -1,15 +1,15 @@
 /*
- * wow-tofuworld-buff-vendor (deployed as mod-tofu-buff-vendor)
+ * mod-tofu-buff-vendor
  *
  * The level-19 bracket's three vendors and its guide, one script (ScriptName npc_tofu_buff_vendor): Perrin Gravecamp <Twink Buffs> 900044, Victor Flagg <Twink Consumables> 900091, Pyria Dawnduel <Twink Enhancements> 900092, and Gorrin Holdfast <Twink Services> 900101, who sells no items.
  * The conf keys TofuBuffVendor.Slot1 to TofuBuffVendor.Slot28 each hold one vendor list, "Shelf|Menu label|tokens". The shelf picks the NPC that sells it: Buffs (Perrin), Consumables (Victor), or Enhancements (Pyria).
  * A vendor's greeting shows its lists in slot number order; clicking one opens it in that NPC's own vendor window. Gorrin's greeting shows "Evaluate my path in the 19 bracket." (TofuPathAdvisor of mod-racial-trait-swap, left out when that module is not built), "What's the 19 twink bracket?", "What's the best hunter pet here?", and "Can you rework the suffix on my gear?" (TofuBuffVendor.Reroll.Enable; tofu_buff_vendor_reroll.cpp).
  * Every page's npc_text is sent to the client (SMSG_NPC_TEXT_UPDATE) right before its menu, which overwrites the client's cached copy, so a text edit shows without anyone deleting Cache.
- * A token is "item", "item:price", or "item:price:rank". The price is a score in points of the item's effect (Chris, 2026-12-21): "g<points>" sells for gold, "h<points>" for honor; "0" or none keeps the item_template BuyPrice in gold; plain digits N sell for exactly N honor.
+ * A token is "item", "item:price", or "item:price:rank". The price is a score in points of the item's effect: "g<points>" sells for gold, "h<points>" for honor; "0" or none keeps the item_template BuyPrice in gold; plain digits N sell for exactly N honor.
  * Gold: points x TofuBuffVendor.GoldPerPoint (x TofuBuffVendor.EnchantMultiplier when the item's use spell enchants an item permanently), at least 5g, whole gold below 20g and multiples of 5g from 20g; written into the item's in-memory ItemTemplate::BuyPrice (ObjectMgr::GetItemTemplateStoreFast), which the vendor list, the purchase, and the item query all read, so the database BuyPrice of these items is never used.
  * Honor: the gold amount before rounding x TofuBuffVendor.HonorPerGold, sold through the stock honor-only ItemExtendedCost whose amount is nearest by ratio (ItemExtendedCost.dbc; no new client data). Plain-digit honor must match an entry exactly.
  * rank R (1 to 14) hides the item, and refuses its purchase, unless the player knows vanilla PvP rank title R (CharTitles R for the Alliance, R + 14 for the Horde) or any higher rank title of either faction, since earned rank titles are kept. A list with nothing unlocked is not in the menu.
- * The core has no hook that hides single items of an in-memory list per player, so a list with locked items is sent by SendUnlockedItems, which follows WorldSession::SendListInventory (read at core 020e207) and keeps the real slot numbers, so buying works as usual. A list with nothing locked goes through the core.
+ * The core has no hook that hides single items of an in-memory list per player, so a list with locked items is sent by SendUnlockedItems, which follows WorldSession::SendListInventory and keeps the real slot numbers, so buying works as usual. A list with nothing locked goes through the core.
  * A vendor's greeting depends on the player's highest rank title: none, rank 1, or higher (VENDORS). "{rank}" in a greeting becomes that title.
  * The lists exist only in memory: the module adds them to the core's vendor cache with ObjectMgr::AddVendorItem(..., persist = false) under list keys 900045 (Slot1) to 900064 (Slot20) and 900093 (Slot21) to 900100 (Slot28), so nothing is written to npc_vendor. Buying works because the core remembers which list the session opened (WorldSession::SetCurrentVendor in SendListInventory, read by Player::BuyItemFromVendorSlot); the rank gate runs in the PlayerScript hook OnPlayerBeforeBuyItemFromVendor, which cancels a refused purchase by setting the item to 0.
  * Threads: the conf is parsed in OnAfterConfigLoad (startup and .reload config), but the vendor cache is only changed in OnUpdate, which the world thread runs after every map thread has finished (World::Update), so no gossip handler reads the cache while it changes. Item templates and DBC stores are also loaded by then, which the startup config load is not.
@@ -676,7 +676,7 @@ namespace TofuBuffVendor
         return 0;
     }
 
-    // The rank the vendors treat the player as: the highest title, or everything for a GM with .gm on (Chris, 2026-12-21).
+    // The rank the vendors treat the player as: the highest title, or everything for a GM with .gm on.
     uint32 UnlockedRank(Player* player)
     {
         return player->IsGameMaster() ? MAX_RANK : HeldRank(player);

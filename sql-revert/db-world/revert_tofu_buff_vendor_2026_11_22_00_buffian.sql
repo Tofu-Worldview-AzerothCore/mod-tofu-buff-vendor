@@ -1,4 +1,4 @@
--- Revert of tofu_buff_vendor_2026_11_22_00_buffian.sql (wow-tofuworld-buff-vendor). Run by hand in HeidiSQL against acore_world only after the module is removed from the build, or the updater re-applies the forward file at the next start.
+-- Revert of tofu_buff_vendor_2026_11_22_00_buffian.sql (mod-tofu-buff-vendor). Run by hand against acore_world only after the module is removed from the build, or the updater re-applies the forward file at the next start.
 -- Removes Perrin Gravecamp 900044, Victor Flagg 900091, Pyria Dawnduel 900092, and Gorrin Holdfast 900101 (creature_template, creature_template_model, creature_equip_template) and npc_text 900067 and 900205 to 900231 and 900242 to 900244. Delete their spawns first with .npc delete on each one.
 -- Check: SELECT COUNT(*) FROM acore_world.creature_template WHERE entry IN (900044, 900091, 900092, 900101); -- expected 0
 

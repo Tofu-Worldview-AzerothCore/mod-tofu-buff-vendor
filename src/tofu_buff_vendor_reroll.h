@@ -1,5 +1,5 @@
 /*
- * wow-tofuworld-buff-vendor: what tofu_buff_vendor.cpp (menus, conf) and tofu_buff_vendor_reroll.cpp (Gorrin Holdfast's suffix reroll) share.
+ * mod-tofu-buff-vendor: what tofu_buff_vendor.cpp (menus, conf) and tofu_buff_vendor_reroll.cpp (Gorrin Holdfast's suffix reroll) share.
  */
 
 #ifndef TOFU_BUFF_VENDOR_REROLL_H

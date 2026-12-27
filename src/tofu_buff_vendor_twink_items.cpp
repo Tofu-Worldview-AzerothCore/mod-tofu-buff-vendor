@@ -1,16 +1,16 @@
 /*
- * wow-tofuworld-buff-vendor (deployed as mod-tofu-buff-vendor): the level-19 limit, PvP rule, and Cinder Elemental level for the items the twink vendors sell.
+ * mod-tofu-buff-vendor: the level-19 limit, PvP rule, and Cinder Elemental level for the items the twink vendors sell.
  *
- * The items themselves (item_template, item_dbc, spell_dbc copies) are built by the internal repo's tools/buffian-items/generate.py (sql/db_world/tofu_2026_12_20_04_buffian_items.sql); the full item table is in the project doc claude/modules/mod-tofu-buff-vendor.md.
+ * The items themselves (item_template, item_dbc, and spell_dbc copies) are not part of this module.
  * ScriptName item_tofu_twink_consumable: usable anywhere at level 19 or below.
- * ScriptName item_tofu_twink_pvp_consumable: level 19 or below, and only for fights between players (Chris, 2026-12-21):
+ * ScriptName item_tofu_twink_pvp_consumable: level 19 or below, and only for fights between players:
  *   - never in a dungeon or raid (Map::IsDungeon; battlegrounds and arenas are not dungeons);
  *   - a targeted item only on another player or a unit a player owns or controls (pet, totem, guardian); whether that player is an enemy, a duel opponent, or a friend is left to the spell's own target rules;
  *   - an untargeted item anywhere else, with no PvP flag needed.
  *   An item is targeted when its use spell needs an explicit unit target (SpellInfo::NeedsExplicitUnitTarget).
  * Playerbots are Player objects, so they count as players.
  * Refused uses keep the item and its cooldown unused. The core calls ItemScript::OnUse from WorldSession::HandleUseItemOpcode after its own checks; returning true stops CastItemUseSpell, so the script sends an inventory error to clear the item's grey "in use" state in the client.
- * Spell script spell_tofu_cinder_elemental_level_20 (on the Tofu copy of Summon Cinder Elemental that Smuggled Cinder Bracers cast): Spell::SummonGuardian gives the Cinder Elemental 17003 the caster's level, and its weapon damage stays at its level-60 template value; after the cast, the script sets every Cinder Elemental the caster controls to level 20 with level-20 stats and weapon damage, as Creature::SelectLevel would (Chris, 2026-12-20).
+ * Spell script spell_tofu_cinder_elemental_level_20 (on the Tofu copy of Summon Cinder Elemental that Smuggled Cinder Bracers cast): Spell::SummonGuardian gives the Cinder Elemental 17003 the caster's level, and its weapon damage stays at its level-60 template value; after the cast, the script sets every Cinder Elemental the caster controls to level 20 with level-20 stats and weapon damage, as Creature::SelectLevel would.
  */
 
 #include "Chat.h"

@@ -1,5 +1,5 @@
 /*
- * wow-tofuworld-buff-vendor (deployed as mod-tofu-buff-vendor): read-only rank and reroll data for other modules.
+ * mod-tofu-buff-vendor: read-only rank and reroll data for other modules.
  *
  * Asked for by the Forever Journal's PvP tab (rank ladder text and vendor item tooltip lines), which includes this header behind __has_include("TofuBuffVendorRanks.h").
  * Both functions read the vendor state the module last built from its conf (startup and .reload config); they are safe to call from any thread and return empty values before the first build or with TofuBuffVendor.Enable = 0.
